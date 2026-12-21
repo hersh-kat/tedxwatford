@@ -25,26 +25,38 @@ const focusClass = {
       speakers.length > 0 ? (
         <ul class="mt-12 flex flex-wrap items-start justify-center gap-x-10 gap-y-12">
           {speakers.map((speaker) => (
-            <li class="basis-[calc(50%-1.25rem)] text-center lg:basis-[calc(25%-1.875rem)]">
-              {speaker.image ? (
-                <Image
-                  src={speaker.image}
-                  alt={`Portrait of ${speaker.name}`}
-                  widths={[200, 300, 400]}
-                  sizes="(min-width: 1024px) 260px, (min-width: 640px) 30vw, 45vw"
-                  class={`aspect-square w-full rounded-2xl object-cover ${focusClass[speaker.focus ?? 'center']}`}
-                  loading="lazy"
-                />
-              ) : (
-                <div
-                  class="flex aspect-square w-full items-center justify-center rounded-2xl bg-neutral-100"
-                  aria-hidden="true"
-                >
-                  <svg class="h-1/3 w-1/3 text-neutral-300" viewBox="0 0 20 20" fill="currentColor">
-                    <path d="M10 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.465 14.493a1.23 1.23 0 0 0 .41 1.412A9.957 9.957 0 0 0 10 18c2.31 0 4.438-.784 6.131-2.1.43-.333.604-.903.408-1.41a7.002 7.002 0 0 0-13.074.003Z" />
-                  </svg>
-                </div>
-              )}
+            <li class="group relative basis-[calc(50%-1.25rem)] text-center lg:basis-[calc(25%-1.875rem)]">
+              <div class="relative">
+                {speaker.image ? (
+                  <Image
+                    src={speaker.image}
+                    alt={`Portrait of ${speaker.name}`}
+                    widths={[200, 300, 400]}
+                    sizes="(min-width: 1024px) 260px, (min-width: 640px) 30vw, 45vw"
+                    class={`aspect-square w-full rounded-2xl object-cover ${focusClass[speaker.focus ?? 'center']}`}
+                    loading="lazy"
+                  />
+                ) : (
+                  <div
+                    class="flex aspect-square w-full items-center justify-center rounded-2xl bg-neutral-100"
+                    aria-hidden="true"
+                  >
+                    <svg class="h-1/3 w-1/3 text-neutral-300" viewBox="0 0 20 20" fill="currentColor">
+                      <path d="M10 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.465 14.493a1.23 1.23 0 0 0 .41 1.412A9.957 9.957 0 0 0 10 18c2.31 0 4.438-.784 6.131-2.1.43-.333.604-.903.408-1.41a7.002 7.002 0 0 0-13.074.003Z" />
+                    </svg>
+                  </div>
+                )}
+                {speaker.videoId && (
+                  <span
+                    class="absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-ted-red)] text-white shadow-lg transition group-hover:scale-110"
+                    aria-hidden="true"
+                  >
+                    <svg class="ml-0.5 h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                      <path d="M5 3.5v13a1 1 0 0 0 1.52.85l10.5-6.5a1 1 0 0 0 0-1.7l-10.5-6.5A1 1 0 0 0 5 3.5Z" />
+                    </svg>
+                  </span>
+                )}
+              </div>
               <h3 class="mt-4 text-lg font-bold leading-tight tracking-tight">{speaker.name}</h3>
               {speaker.role && (
                 <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-[var(--color-ted-red)]">
@@ -55,6 +67,18 @@ const focusClass = {
                 <p class="mt-2 text-sm font-medium leading-snug text-neutral-700">
                   &ldquo;{speaker.topic}&rdquo;
                 </p>
+              )}
+              {speaker.videoId && (
+                <a
+                  href={`https://www.youtube.com/watch?v=${speaker.videoId}`}
+                  target="_blank"
+                  rel="noopener"
+                  data-video-id={speaker.videoId}
+                  data-video-title={`${speaker.name}: ${speaker.topic ?? 'TEDxWatford talk'}`}
+                  class="mt-3 inline-block text-sm font-semibold underline underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:text-[var(--color-ted-red)]"
+                >
+                  Watch the talk<span class="sr-only"> by {speaker.name}</span>
+                </a>
               )}
             </li>
           ))}
@@ -71,3 +95,54 @@ const focusClass = {
     }
   </div>
 </section>
+
+<dialog
+  id="talk-dialog"
+  class="m-auto w-[min(92vw,64rem,142vh)] max-w-none overflow-visible bg-transparent p-0 backdrop:bg-black/85"
+  aria-labelledby="talk-dialog-title"
+>
+  <div class="mb-3 flex items-start justify-between gap-4 text-white">
+    <p id="talk-dialog-title" class="text-lg font-semibold"></p>
+    <form method="dialog">
+      <button class="cursor-pointer rounded-full border border-white/60 px-4 py-1.5 text-sm font-semibold hover:bg-white hover:text-black">
+        Close
+      </button>
+    </form>
+  </div>
+  <div id="talk-dialog-player" class="aspect-video w-full overflow-hidden rounded-xl bg-black"></div>
+</dialog>
+
+<script>
+  // Play talks in an overlay. The player loads only on click; without JavaScript
+  // (or with ctrl/cmd-click) the links open YouTube as normal.
+  const dialog = document.querySelector<HTMLDialogElement>('#talk-dialog')!;
+  const heading = document.querySelector<HTMLElement>('#talk-dialog-title')!;
+  const player = document.querySelector<HTMLElement>('#talk-dialog-player')!;
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-video-id]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+
+      const title = link.dataset.videoTitle ?? '';
+      const iframe = document.createElement('iframe');
+      iframe.title = title;
+      iframe.className = 'h-full w-full';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      // YouTube refuses to play embeds that send no referrer.
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.src = `https://www.youtube-nocookie.com/embed/${link.dataset.videoId}?autoplay=1&rel=0`;
+
+      heading.textContent = title;
+      player.replaceChildren(iframe);
+      dialog.showModal();
+    });
+  });
+
+  // Clicking the backdrop closes the overlay; closing always stops playback.
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => player.replaceChildren());
+</script>

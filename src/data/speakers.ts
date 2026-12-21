@@ -27,6 +27,8 @@ export interface Speaker {
   image?: ImageMetadata;
   /** Which part of the photo to keep when cropped to a square. Defaults to 'center'. */
   focus?: 'top' | 'center' | 'bottom' | 'left' | 'right';
+  /** YouTube video ID of the talk (the part after youtu.be/). Makes the card playable. */
+  videoId?: string;
 }
 
 export const speakers: Speaker[] = [
@@ -36,12 +38,14 @@ export const speakers: Speaker[] = [
     topic: 'Who taught you about love?',
     image: harpreetKaur,
     focus: 'top',
+    videoId: 'kumciaXZgCc',
   },
   {
     name: 'Tom Meyer',
     role: 'Ex-Meta engineer',
     topic: 'Does AI need your attention?',
     image: tomMeyer,
+    videoId: 'L5J2NCsyCMU',
   },
   {
     name: 'Radhika Das',
@@ -49,6 +53,7 @@ export const speakers: Speaker[] = [
     topic: 'The ultimate love language',
     image: radhikaDas,
     focus: 'right',
+    videoId: '7r4e6vNDhAk',
   },
 
   {
@@ -56,12 +61,14 @@ export const speakers: Speaker[] = [
     role: 'Media commentator',
     topic: 'What makes the world go around',
     image: lawrenceRosenberg,
+    videoId: '-qCzih8Wo94',
   },
   {
     name: 'Giancarlo Gaglione',
     role: 'Founder, Mental Health World Cup',
     topic: 'How I won the World Cup',
     image: giancarloGanglione,
+    videoId: 'JAuLQSHs5_k',
   },
   {
     name: 'Dr Kapil Chawla',
@@ -69,6 +76,7 @@ export const speakers: Speaker[] = [
     topic: 'The Disease of Disconnection',
     image: kapilChawla,
     focus: 'right',
+    videoId: 'hEtQqAhiPDY',
   },
   {
     name: 'Elliot Bird, Jeffrey and Hannah',
@@ -76,6 +84,7 @@ export const speakers: Speaker[] = [
     topic: 'Kicks that change lives',
     image: premierLeagueKicks,
     focus: 'top',
+    videoId: '9ePLDblRdgU',
   },
   {
     name: 'Vrinda Kishori, Lali and Jani',
@@ -83,5 +92,6 @@ export const speakers: Speaker[] = [
     topic: 'The Story between Us',
     image: vrindaKishori,
     focus: 'bottom',
+    videoId: 'ujZKmN4eH4s',
   },
 ];
