@@ -33,12 +33,6 @@ const schema = {
     url: eventInfo.siteUrl,
     email: eventInfo.contactEmail,
   },
-  offers: {
-    '@type': 'Offer',
-    url: eventInfo.ticketUrl,
-    availability: 'https://schema.org/InStock',
-    validFrom: '2026-05-01T00:00:00+01:00',
-  },
   image: [`${eventInfo.siteUrl}/og.png`],
   url: eventInfo.siteUrl,
 };

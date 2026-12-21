@@ -73,7 +73,7 @@ export const speakers: Speaker[] = [
   {
     name: 'Dr Kapil Chawla',
     role: 'Family physician',
-    topic: 'The Disease of Disconnection',
+    topic: 'The power of listening in medicine',
     image: kapilChawla,
     focus: 'right',
     videoId: 'hEtQqAhiPDY',
@@ -81,7 +81,7 @@ export const speakers: Speaker[] = [
   {
     name: 'Elliot Bird, Jeffrey and Hannah',
     role: 'Members of Premier League Kicks Charity',
-    topic: 'Kicks that change lives',
+    topic: 'Kicks that change young lives',
     image: premierLeagueKicks,
     focus: 'top',
     videoId: '9ePLDblRdgU',

@@ -51,7 +51,8 @@ import { eventInfo } from '../data/event';
 
         <p class="max-w-xl text-lg text-neutral-700 md:text-xl">
           An evening of ideas worth spreading at <strong>Bhaktivedanta Manor</strong>, the historic
-          estate gifted by George Harrison. Join us for the first ever {eventInfo.name}.
+          estate gifted by George Harrison. Relive the first ever {eventInfo.name} and watch every
+          talk.
         </p>
 
         <dl class="grid w-full grid-cols-1 gap-6 text-sm sm:grid-cols-3 md:text-base">
@@ -71,14 +72,10 @@ import { eventInfo } from '../data/event';
 
         <div class="flex flex-wrap items-center gap-4">
           <a
-            href={eventInfo.ticketUrl}
-            target="_blank"
-            rel="noopener"
-            data-luma-action="checkout"
-            data-luma-event-id={eventInfo.lumaEventId}
+            href="#speakers"
             class="inline-flex items-center rounded-full bg-[var(--color-ted-red)] px-6 py-3 text-base font-semibold text-white transition hover:bg-red-700"
           >
-            Reserve a spot on Luma →
+            Watch the talks →
           </a>
           <a
             href="#about"
